@@ -1,4 +1,4 @@
-// Versión 12.1: Panel de Telemetría en Vivo e Interactividad Institucional
+// Versión 13: Sistema integral (Menú automático, Modal, Telemetría y Filtro Dinámico de Productos)
 
 document.addEventListener("DOMContentLoaded", () => {
     
@@ -70,13 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- 4. Panel de Telemetría en Vivo (Simulación de datos del Instituto en index.html) ---
+    // --- 4. Panel de Telemetría en Vivo (index.html) ---
     const statNodes = document.getElementById("statNodes");
     const statTemp = document.getElementById("statTemp");
     const statEfficiency = document.getElementById("statEfficiency");
 
     if (statNodes && statTemp && statEfficiency) {
-        // Simular fluctuación en tiempo real para dar aspecto de sistema profesional
         setInterval(() => {
             let randomNodes = Math.floor(Math.random() * (142 - 135 + 1)) + 135;
             let randomTemp = (24 + Math.random() * 1.5).toFixed(1);
@@ -88,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 3000);
     }
 
-    // --- 5. Selector Interactivo de Laboratorios en el Inicio ---
+    // --- 5. Selector Interactivo de Laboratorios (index.html) ---
     const labButtons = document.querySelectorAll(".lab-btn");
     const labInfoScreen = document.getElementById("labInfoScreen");
 
@@ -113,7 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         labButtons.forEach(button => {
             button.addEventListener("click", () => {
-                // Cambiar estado activo de los botones
                 labButtons.forEach(btn => btn.style.background = "#1e293b");
                 button.style.background = "#38bdf8";
                 button.style.color = "#0f172a";
@@ -121,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const labKey = button.getAttribute("data-lab");
                 const info = labData[labKey];
 
-                // Renderizar la información dinámicamente
                 labInfoScreen.innerHTML = `
                     <h4 style="color: #38bdf8; font-size: 1.3rem; margin-bottom: 10px;">${info.titulo}</h4>
                     <p style="color: #cbd5e1; margin-bottom: 15px; font-size: 0.95rem;">${info.desc}</p>
@@ -132,8 +129,54 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Activar el primer laboratorio por defecto al cargar
         labButtons[0].click();
+    }
+
+    // --- 6. Filtro y Buscador Dinámico de Productos (productos.html) ---
+    const searchInput = document.getElementById("searchProduct");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productCards = document.querySelectorAll(".product-card");
+
+    if (searchInput || filterButtons.length > 0) {
+        function filtrarProductos() {
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+            const activeButton = document.querySelector(".filter-btn.active-filter");
+            const category = activeButton ? activeButton.getAttribute("data-category") : "all";
+
+            productCards.forEach(card => {
+                const title = card.querySelector("h3").textContent.toLowerCase();
+                const desc = card.querySelector("p").textContent.toLowerCase();
+                const cardCategory = card.getAttribute("data-category");
+
+                const matchesSearch = title.includes(query) || desc.includes(query);
+                const matchesCategory = (category === "all" || cardCategory === category);
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", filtrarProductos);
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove("active-filter");
+                    b.style.background = "#1e293b";
+                    b.style.color = "#f8fafc";
+                });
+                btn.classList.add("active-filter");
+                btn.style.background = "#38bdf8";
+                btn.style.color = "#0f172a";
+
+                filtrarProductos();
+            });
+        });
     }
 
 });

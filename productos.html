@@ -23,18 +23,39 @@
         <h1>Kits y Hardware Tecnológico</h1>
         <p>Componentes diseñados y probados por nuestros investigadores y estudiantes.</p>
         
-        <div class="grid">
-            <div class="card">
+        <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+        <div style="margin: 30px auto; max-width: 700px; text-align: center;">
+            <input type="text" id="searchProduct" placeholder="🔍 Buscar hardware o componente..." style="width: 100%; padding: 12px 20px; background: #1e293b; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 1rem; margin-bottom: 20px;">
+            
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button class="filter-btn active-filter" data-category="all" style="background: #38bdf8; color: #0f172a; border: 1px solid #38bdf8; padding: 8px 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s;">Todos</button>
+                <button class="filter-btn" data-category="robotica" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s;">Robótica</button>
+                <button class="filter-btn" data-category="iot" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s;">Sistemas IoT</button>
+                <button class="filter-btn" data-category="sensores" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s;">Sensores</button>
+            </div>
+        </div>
+
+        <!-- GRILLA DE PRODUCTOS CON CATEGORÍAS -->
+        <div class="grid" id="productGrid">
+            <div class="card product-card" data-category="robotica">
                 <h3>Kit RobRover X1</h3>
                 <p>Plataforma móvil todo terreno con sensores LiDAR y tracción independiente integrada.</p>
             </div>
-            <div class="card">
+            <div class="card product-card" data-category="iot">
                 <h3>Placa IoT-Core v3</h3>
                 <p>Microcontrolador de bajo consumo con conectividad Wi-Fi y Bluetooth de largo alcance.</p>
             </div>
-            <div class="card">
+            <div class="card product-card" data-category="sensores">
                 <h3>Kit de Sensores Industriales</h3>
                 <p>Módulos de temperatura infrarroja, ultrasonido de alta precisión y giroscopios de 6 ejes.</p>
+            </div>
+            <div class="card product-card" data-category="robotica">
+                <h3>Brazo Mecatrónico 6-DoF</h3>
+                <p>Estructura de aluminio con servomotores de alto torque para prácticas cinemáticas.</p>
+            </div>
+            <div class="card product-card" data-category="iot">
+                <h3>Gateway LoRaWAN Industrial</h3>
+                <p>Pasarela de comunicación de largo alcance para redes de sensores desplegadas en campo.</p>
             </div>
         </div>
     </div>
