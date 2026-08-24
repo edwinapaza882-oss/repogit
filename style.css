@@ -1,8 +1,122 @@
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-body { background-color: #0f172a; color: #f8fafc; }
-header { background-color: #1e293b; padding: 20px; border-bottom: 2px solid #38bdf8; }
-nav ul { display: flex; list-style: none; justify-content: center; }
-nav ul li { margin: 0 15px; }
-nav ul li a { color: #f8fafc; text-decoration: none; font-weight: bold; }
-.contenido { padding: 50px 20px; text-align: center; }
-h1 { color: #38bdf8; margin-bottom: 15px; }
+/* Versión 9: Estilos avanzados con tarjetas y grillas tecnológicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    line-height: 1.6;
+}
+
+/* Barra de navegación fija */
+header {
+    background-color: #1e293b;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #38bdf8;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: #f8fafc;
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: #38bdf8;
+}
+
+/* Contenido principal */
+.contenido {
+    padding: 130px 20px 60px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: 85vh;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+p {
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+/* Grillas y Tarjetas (Cards) nuevas de la Versión 9 */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    text-align: left;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.card p {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+/* Pie de página */
+footer {
+    background-color: #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #334155;
+    margin-top: 40px;
+}
