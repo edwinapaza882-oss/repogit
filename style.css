@@ -120,3 +120,45 @@ footer {
     border-top: 1px solid #334155;
     margin-top: 40px;
 }
+.contact-form {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    max-width: 500px;
+    margin: 30px auto 0 auto;
+    text-align: left;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #f8fafc;
+    font-weight: 600;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    color: white;
+}
+
+.contact-form button {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 12px 20px;
+    width: 100%;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.contact-form button:hover {
+    background: #0ea5e9;
+}
