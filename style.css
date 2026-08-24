@@ -1,4 +1,3 @@
-/* Versión 9: Estilos avanzados con tarjetas y grillas tecnológicas */
 * {
     margin: 0;
     padding: 0;
@@ -12,7 +11,6 @@ body {
     line-height: 1.6;
 }
 
-/* Barra de navegación fija */
 header {
     background-color: #1e293b;
     position: fixed;
@@ -54,11 +52,11 @@ nav ul li a {
     font-weight: 500;
 }
 
+/* El JS activará esta clase de forma automática */
 nav ul li a:hover, nav ul li a.active {
     color: #38bdf8;
 }
 
-/* Contenido principal */
 .contenido {
     padding: 130px 20px 60px 20px;
     max-width: 1100px;
@@ -78,7 +76,6 @@ p {
     font-size: 1.1rem;
 }
 
-/* Grillas y Tarjetas (Cards) nuevas de la Versión 9 */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -111,15 +108,6 @@ p {
     font-size: 0.95rem;
 }
 
-/* Pie de página */
-footer {
-    background-color: #1e293b;
-    color: #94a3b8;
-    text-align: center;
-    padding: 20px;
-    border-top: 1px solid #334155;
-    margin-top: 40px;
-}
 .contact-form {
     background: #1e293b;
     padding: 30px;
@@ -161,4 +149,71 @@ footer {
 
 .contact-form button:hover {
     background: #0ea5e9;
+}
+
+footer {
+    background-color: #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #334155;
+    margin-top: 40px;
+}
+/* Estilos para la Ventana Emergente (Modal) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.85);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #38bdf8;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    animation: modalPop 0.3s ease-out;
+}
+
+.modal-content h3 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+}
+
+.modal-content p {
+    color: #cbd5e1;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+.modal-content button {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 10px 25px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.modal-content button:hover {
+    background: #0ea5e9;
+}
+
+@keyframes modalPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
 }

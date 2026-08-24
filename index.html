@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Inicio - INSTITUTO TECNOLÓGICO DE ELECTRÓNICA Y ROBÓTICA</title>
+    <title>Inicio - ITRE Robotics</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -10,7 +10,7 @@
         <nav>
             <div class="logo">ITRE Robotics</div>
             <ul>
-                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="index.html">Inicio</a></li>
                 <li><a href="quienes-somos.html">Quiénes Somos</a></li>
                 <li><a href="servicios.html">Servicios</a></li>
                 <li><a href="productos.html">Productos</a></li>
@@ -19,19 +19,50 @@
         </nav>
     </header>
 
-    <!-- Sección Hero (Bienvenida Principal) -->
     <div class="contenido">
+        <!-- Sección Hero Profesional -->
         <div style="padding: 40px 0;">
             <h1 style="font-size: 3rem; margin-bottom: 20px;">Instituto Tecnológico de <span style="color: #ffffff;">Robótica y Electrónica</span></h1>
             <p style="font-size: 1.25rem; max-width: 800px; margin: 0 auto 30px auto;">
-                Formando a los innovadores del mañana en automatización avanzada, sistemas embebidos, diseño de hardware y tecnología de punta.
+                Formando profesionales de excelencia técnica en automatización avanzada, sistemas embebidos, diseño de hardware y mecatrónica industrial.
             </p>
             <a href="servicios.html" style="display: inline-block; background: #38bdf8; color: #0f172a; padding: 12px 30px; font-weight: bold; text-decoration: none; border-radius: 5px; transition: background 0.3s;">
-                Explorar Programas
+                Conocer Carreras
             </a>
         </div>
 
-        <!-- Tarjetas de Características Destacadas -->
+        <!-- PANEL DE TELEMETRÍA EN VIVO (Simulación de Estado del Instituto) -->
+        <div style="margin: 40px auto; background: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; max-width: 900px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center;">
+            <div style="background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #334155;">
+                <span style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 5px;">NODOS / ESTACIONES ACTIVAS</span>
+                <span id="statNodes" style="color: #38bdf8; font-size: 1.8rem; font-weight: bold;">138</span>
+            </div>
+            <div style="background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #334155;">
+                <span style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 5px;">TEMP. PROMEDIO LABS</span>
+                <span id="statTemp" style="color: #38bdf8; font-size: 1.8rem; font-weight: bold;">24.2 °C</span>
+            </div>
+            <div style="background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid #334155;">
+                <span style="display: block; color: #94a3b8; font-size: 0.85rem; margin-bottom: 5px;">EFICIENCIA DE RED IoT</span>
+                <span id="statEfficiency" style="color: #38bdf8; font-size: 1.8rem; font-weight: bold;">99.1 %</span>
+            </div>
+        </div>
+
+        <!-- EXPLORADOR INTERACTIVO DE LABORATORIOS -->
+        <div style="margin: 50px auto; background: #1e293b; padding: 35px; border-radius: 12px; border: 1px solid #334155; max-width: 900px; text-align: left;">
+            <h3 style="color: #38bdf8; margin-bottom: 15px; font-size: 1.4rem; text-align: center;">Infraestructura de Laboratorios Tecnológicos</h3>
+            <p style="color: #94a3b8; margin-bottom: 25px; font-size: 0.95rem; text-align: center;">Selecciona una división para consultar sus especificaciones técnicas y equipamiento:</p>
+            
+            <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;">
+                <button class="lab-btn" data-lab="robotica" style="background: #38bdf8; color: #0f172a; border: 1px solid #38bdf8; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s;">Robótica</button>
+                <button class="lab-btn" data-lab="electronica" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s;">Electrónica & PCB</button>
+                <button class="lab-btn" data-lab="iot" style="background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 10px 20px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.3s;">Sistemas IoT</button>
+            </div>
+
+            <div id="labInfoScreen" style="background: #0f172a; padding: 25px; border-radius: 8px; border: 1px solid #334155; min-height: 130px;">
+                <!-- Contenido dinámico inyectado por JS -->
+            </div>
+        </div>
+
         <div class="grid" style="margin-top: 60px;">
             <div class="card">
                 <h3>Laboratorios de Vanguardia</h3>
@@ -51,5 +82,7 @@
     <footer>
         <p>&copy; 2026 Instituto Tecnológico de Robótica y Electrónica (ITRE). Todos los derechos reservados.</p>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
